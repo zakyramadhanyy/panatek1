@@ -230,7 +230,7 @@ simple shapes, clear hierarchy, and subtle interaction feedback.
 
 ### 6.2 Buttons
 
-**Primary button** - Navy background with white text. - Use orange for a
+**Primary button** - Navy background with white text. On dark surfaces (hero, dark panels, footer) the action button is white with copper text and a copper arrow disc. - Use copper for a
 high-priority CTA variant when appropriate. - Medium-to-bold label
 weight. - Rounded rectangle or restrained pill shape.
 

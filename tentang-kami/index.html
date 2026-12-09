@@ -120,23 +120,30 @@
           <h2 id="sejarah-title">Perjalanan sejak 1978</h2>
           <p class="lead">Dari satu toko di Glodok menjadi perusahaan dengan jaringan dealer nasional.</p>
         </div>
-        <ol class="milestones" data-reveal style="--i: 1">
+        <ol class="milestones" data-reveal style="--i: 1" data-rail>
           <li class="milestone">
+            <span class="milestone__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-map-pin"/></svg></span>
             <span class="milestone__year">1978</span>
             <h3>Toko di Glodok</h3>
             <p>Usaha dimulai sebagai toko di kawasan Glodok, Jakarta Barat.</p>
           </li>
           <li class="milestone">
+            <span class="milestone__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-building"/></svg></span>
             <span class="milestone__year">2003</span>
             <h3>PT Panatek didirikan</h3>
             <p>Usaha berkembang dan resmi berdiri sebagai PT Panatek Mulya Sejahtera.</p>
           </li>
           <li class="milestone milestone--now">
+            <span class="milestone__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-users"/></svg></span>
             <span class="milestone__year">Kini</span>
             <h3>Jaringan nasional</h3>
             <p>160+ dealer se-Indonesia, service center di 6 kota, dan 12 armada pengiriman.</p>
           </li>
         </ol>
+        <div class="rail-nav" aria-label="Geser perjalanan Panatek">
+          <button type="button" class="rail-btn" data-rail-prev aria-label="Sebelumnya"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+          <button type="button" class="rail-btn" data-rail-next aria-label="Berikutnya"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+        </div>
       </div>
     </section>
     <!-- 3. Visi & Misi (DRAF: disusun dari fakta sitemap, ganti dengan rumusan resmi Panatek) -->
@@ -224,19 +231,23 @@
             <p class="lead">Toko Glodok, armada pengiriman, dan distribution center Panatek.</p>
           </div>
         </div>
-        <div class="gallery" data-placeholder="galeri">
+        <div class="gallery" data-placeholder="galeri" data-rail>
           <figure class="gallery__item gallery__item--tall" data-reveal style="--i: 0">
-            <div class="gallery__media" data-slot="galeri-toko" data-alt="Foto asli toko Panatek di Glodok"><img src="/assets/img/glodok-800.jpg" srcset="/assets/img/glodok-800.jpg 800w, /assets/img/glodok-1600.jpg 1600w" sizes="(min-width: 60rem) 33vw, 100vw" width="1600" height="2133" alt="Gerbang kawasan Glodok, Jakarta Barat" loading="lazy" decoding="async" style="object-position: 50% 40%"></div>
+            <div class="gallery__media" data-slot="galeri-toko" data-alt="Foto asli toko Panatek di Glodok"><img src="/assets/img/glodok-800.jpg" srcset="/assets/img/glodok-800.jpg 800w, /assets/img/glodok-1600.jpg 1600w" sizes="(min-width: 40rem) 33vw, 100vw" width="1600" height="2133" alt="Gerbang kawasan Glodok, Jakarta Barat" loading="lazy" decoding="async" style="object-position: 50% 40%"></div>
             <figcaption>Kawasan Glodok, tempat toko pertama berdiri pada 1978</figcaption>
           </figure>
           <figure class="gallery__item" data-reveal style="--i: 1">
-            <div class="gallery__media" data-slot="galeri-armada" data-alt="Foto asli armada pengiriman Panatek"><img src="/assets/img/armada-800.jpg" srcset="/assets/img/armada-800.jpg 800w, /assets/img/armada-1600.jpg 1600w" sizes="(min-width: 60rem) 60vw, 100vw" width="1600" height="900" alt="Truk pengiriman barang berwarna kuning" loading="lazy" decoding="async" style="object-position: 50% 60%"></div>
+            <div class="gallery__media" data-slot="galeri-armada" data-alt="Foto asli armada pengiriman Panatek"><img src="/assets/img/armada-800.jpg" srcset="/assets/img/armada-800.jpg 800w, /assets/img/armada-1600.jpg 1600w" sizes="(min-width: 40rem) 33vw, 100vw" width="1600" height="900" alt="Truk pengiriman barang berwarna kuning" loading="lazy" decoding="async" style="object-position: 50% 60%"></div>
             <figcaption>Armada pengiriman</figcaption>
           </figure>
           <figure class="gallery__item" data-reveal style="--i: 2">
-            <div class="gallery__media" data-slot="galeri-gudang" data-alt="Foto asli distribution center Panatek"><img src="/assets/img/gudang-800.jpg" srcset="/assets/img/gudang-800.jpg 800w, /assets/img/gudang-1600.jpg 1600w" sizes="(min-width: 60rem) 60vw, 100vw" width="1600" height="1246" alt="Gudang dengan rak palet bertingkat dan forklift" loading="lazy" decoding="async" style="object-position: 50% 50%"></div>
+            <div class="gallery__media" data-slot="galeri-gudang" data-alt="Foto asli distribution center Panatek"><img src="/assets/img/gudang-800.jpg" srcset="/assets/img/gudang-800.jpg 800w, /assets/img/gudang-1600.jpg 1600w" sizes="(min-width: 40rem) 33vw, 100vw" width="1600" height="1246" alt="Gudang dengan rak palet bertingkat dan forklift" loading="lazy" decoding="async" style="object-position: 50% 50%"></div>
             <figcaption>Distribution center</figcaption>
           </figure>
+        </div>
+        <div class="rail-nav" aria-label="Geser galeri">
+          <button type="button" class="rail-btn" data-rail-prev aria-label="Sebelumnya"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+          <button type="button" class="rail-btn" data-rail-next aria-label="Berikutnya"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
         </div>
       </div>
     </section>

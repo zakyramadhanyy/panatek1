@@ -56,13 +56,14 @@ document.addEventListener('keydown', (e) => {
   if (nav.classList.contains('is-open')) { setMenu(false); navToggle.focus(); }
 });
 
-/* Product rail */
-const rail = document.querySelector('[data-rail]');
-const prev = document.querySelector('[data-rail-prev]');
-const next = document.querySelector('[data-rail-next]');
-if (rail && prev && next) {
+/* Swipe rails (phones): each [data-rail] list has its own prev/next arrows inside the same container */
+document.querySelectorAll('[data-rail]').forEach((rail) => {
+  const scope = rail.closest('.container') || document;
+  const prev = scope.querySelector('[data-rail-prev]');
+  const next = scope.querySelector('[data-rail-next]');
+  if (!prev || !next) return;
   const step = () => {
-    const card = rail.querySelector('li');
+    const card = rail.firstElementChild;
     const gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
     return card ? card.getBoundingClientRect().width + gap : rail.clientWidth * 0.8;
   };
@@ -76,7 +77,7 @@ if (rail && prev && next) {
   rail.addEventListener('scroll', () => requestAnimationFrame(syncRail), { passive: true });
   window.addEventListener('resize', syncRail);
   syncRail();
-}
+});
 
 /* "Tanya Harga": with a WhatsApp number set, opens WhatsApp asking about that product;
    otherwise the link goes to the quotation form on the Kontak page with the product preselected */
@@ -173,7 +174,7 @@ if (carousel) {
   show(0);
 }
 
-/* Service-center map: Leaflet with OpenStreetMap tiles; clicking a pin zooms to its city, clicking it again zooms back out */
+/* Service-center map: Leaflet with OpenStreetMap tiles; every pin carries its city name; clicking a pin zooms to its city, clicking it again zooms back out */
 const mapEl = document.querySelector('[data-map]');
 const SERVICE_CITIES = [
   { city: 'Pekanbaru', lat: 0.5071, lng: 101.4478 },
@@ -184,7 +185,6 @@ const SERVICE_CITIES = [
   { city: 'Makassar', lat: -5.1477, lng: 119.4327, side: 'left' },
 ];
 function initMap() {
-  const compact = matchMedia('(max-width: 40rem)');
   const map = L.map(mapEl, { scrollWheelZoom: false, zoomSnap: 0.25, attributionControl: true, zoomControl: false });
   L.control.zoom({ position: 'bottomright' }).addTo(map);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -196,13 +196,19 @@ function initMap() {
   mapEl.addEventListener('mouseleave', () => map.scrollWheelZoom.disable());
 
   const offsets = { top: [0, -12], bottom: [0, 12], left: [-12, 0], right: [12, 0] };
+  /* On a phone the map is small: labels sit on the side with free room, so no two names overlap */
+  const compact = matchMedia('(max-width: 40rem)');
+  const narrow = matchMedia('(max-width: 24rem)');
+  const COMPACT_SIDE = narrow.matches
+    ? { Pekanbaru: 'bottom', Jakarta: 'left', Bandung: 'bottom', Surabaya: 'top', Bali: 'bottom', Makassar: 'bottom' }
+    : { Pekanbaru: 'right', Jakarta: 'left', Bandung: 'bottom', Surabaya: 'top', Bali: 'bottom', Makassar: 'top' };
   const points = mapEl.dataset.mapPoints ? JSON.parse(mapEl.dataset.mapPoints) : SERVICE_CITIES;
   const markers = points.map((c) => {
     const icon = L.divIcon({ className: 'sc-pin', html: '<span></span>', iconSize: [24, 24], iconAnchor: [12, 12] });
     const label = points === SERVICE_CITIES ? `Service center ${c.city}` : c.city;
     const marker = L.marker([c.lat, c.lng], { icon, title: label, alt: label, keyboard: true }).addTo(map);
-    const dir = c.side || 'right';
-    marker.bindTooltip(c.city, { permanent: !compact.matches, direction: dir, offset: offsets[dir], className: 'sc-label' });
+    const dir = (compact.matches && points === SERVICE_CITIES && COMPACT_SIDE[c.city]) || c.side || 'right';
+    marker.bindTooltip(c.city, { permanent: true, direction: dir, offset: offsets[dir], className: 'sc-label' });
     return marker;
   });
   const bounds = L.latLngBounds(markers.map((m) => m.getLatLng()));
@@ -216,7 +222,6 @@ function initMap() {
     const next = current === m ? null : m;
     markers.forEach((x) => {
       x.getElement()?.classList.toggle('is-active', x === next);
-      if (compact.matches) x === next ? x.openTooltip() : x.closeTooltip();
     });
     current = next;
     next ? map.flyTo(next.getLatLng(), 10, { duration: reduceMotion ? 0 : 0.9 }) : fitAll();

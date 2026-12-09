@@ -519,23 +519,30 @@ def page_tentang():
     sejarah = f'''    <!-- 2. Sejarah Perusahaan -->
     <section class="section band" id="sejarah" aria-labelledby="sejarah-title">
       <div class="container">
-{head_center('Perjalanan sejak 1978', 'Dari satu toko di Glodok menjadi perusahaan dengan jaringan dealer nasional.', 'sejarah-title')}        <ol class="milestones" data-reveal style="--i: 1">
+{head_center('Perjalanan sejak 1978', 'Dari satu toko di Glodok menjadi perusahaan dengan jaringan dealer nasional.', 'sejarah-title')}        <ol class="milestones" data-reveal style="--i: 1" data-rail>
           <li class="milestone">
+            <span class="milestone__icon">{icon('map-pin', 'icon icon--lg')}</span>
             <span class="milestone__year">1978</span>
             <h3>Toko di Glodok</h3>
             <p>Usaha dimulai sebagai toko di kawasan Glodok, Jakarta Barat.</p>
           </li>
           <li class="milestone">
+            <span class="milestone__icon">{icon('building', 'icon icon--lg')}</span>
             <span class="milestone__year">2003</span>
             <h3>PT Panatek didirikan</h3>
             <p>Usaha berkembang dan resmi berdiri sebagai PT Panatek Mulya Sejahtera.</p>
           </li>
           <li class="milestone milestone--now">
+            <span class="milestone__icon">{icon('users', 'icon icon--lg')}</span>
             <span class="milestone__year">Kini</span>
             <h3>Jaringan nasional</h3>
             <p>160+ dealer se-Indonesia, service center di 6 kota, dan 12 armada pengiriman.</p>
           </li>
         </ol>
+        <div class="rail-nav" aria-label="Geser perjalanan Panatek">
+          <button type="button" class="rail-btn" data-rail-prev aria-label="Sebelumnya">{icon('chevron-left')}</button>
+          <button type="button" class="rail-btn" data-rail-next aria-label="Berikutnya">{icon('chevron-right')}</button>
+        </div>
       </div>
     </section>
 '''
@@ -618,19 +625,23 @@ def page_tentang():
     galeri = f'''    <!-- 7. Galeri & Kegiatan (foto asli menyusul) -->
     <section class="section" id="galeri" aria-labelledby="galeri-title">
       <div class="container">
-{split_head('Galeri dan kegiatan', 'Toko Glodok, armada pengiriman, dan distribution center Panatek.', 'galeri-title')}        <div class="gallery" data-placeholder="galeri">
+{split_head('Galeri dan kegiatan', 'Toko Glodok, armada pengiriman, dan distribution center Panatek.', 'galeri-title')}        <div class="gallery" data-placeholder="galeri" data-rail>
           <figure class="gallery__item gallery__item--tall" data-reveal style="--i: 0">
-            <div class="gallery__media" data-slot="galeri-toko" data-alt="Foto asli toko Panatek di Glodok">{pic('glodok', 'Gerbang kawasan Glodok, Jakarta Barat', '(min-width: 60rem) 33vw, 100vw', '50% 40%')}</div>
+            <div class="gallery__media" data-slot="galeri-toko" data-alt="Foto asli toko Panatek di Glodok">{pic('glodok', 'Gerbang kawasan Glodok, Jakarta Barat', '(min-width: 40rem) 33vw, 100vw', '50% 40%')}</div>
             <figcaption>Kawasan Glodok, tempat toko pertama berdiri pada 1978</figcaption>
           </figure>
           <figure class="gallery__item" data-reveal style="--i: 1">
-            <div class="gallery__media" data-slot="galeri-armada" data-alt="Foto asli armada pengiriman Panatek">{pic('armada', 'Truk pengiriman barang berwarna kuning', '(min-width: 60rem) 60vw, 100vw', '50% 60%')}</div>
+            <div class="gallery__media" data-slot="galeri-armada" data-alt="Foto asli armada pengiriman Panatek">{pic('armada', 'Truk pengiriman barang berwarna kuning', '(min-width: 40rem) 33vw, 100vw', '50% 60%')}</div>
             <figcaption>Armada pengiriman</figcaption>
           </figure>
           <figure class="gallery__item" data-reveal style="--i: 2">
-            <div class="gallery__media" data-slot="galeri-gudang" data-alt="Foto asli distribution center Panatek">{pic('gudang', 'Gudang dengan rak palet bertingkat dan forklift', '(min-width: 60rem) 60vw, 100vw', '50% 50%')}</div>
+            <div class="gallery__media" data-slot="galeri-gudang" data-alt="Foto asli distribution center Panatek">{pic('gudang', 'Gudang dengan rak palet bertingkat dan forklift', '(min-width: 40rem) 33vw, 100vw', '50% 50%')}</div>
             <figcaption>Distribution center</figcaption>
           </figure>
+        </div>
+        <div class="rail-nav" aria-label="Geser galeri">
+          <button type="button" class="rail-btn" data-rail-prev aria-label="Sebelumnya">{icon('chevron-left')}</button>
+          <button type="button" class="rail-btn" data-rail-next aria-label="Berikutnya">{icon('chevron-right')}</button>
         </div>
       </div>
     </section>
@@ -1119,6 +1130,9 @@ def page_kontak():
     </section>
 '''
     opts = ''.join(f'<option>{p["value"]}</option>' for p in PRODUCTS) + '<option>Lainnya</option>'
+    form_social_items = ''.join(
+        f'<li>{icon(ic, "icon icon--lg")}<span class="form-social__text"><span class="form-social__name">{name}</span><span class="form-social__handle">{handle}</span></span></li>'
+        for ic, name, handle in DUMMY['sosmed'])
     form = f'''    <!-- 6. Form Minta Penawaran -->
     <section class="section-panel" id="form-penawaran" aria-labelledby="form-title">
       <div class="panel panel--dark form-panel">
@@ -1126,11 +1140,10 @@ def page_kontak():
           <div class="form-panel__intro" data-reveal>
             <h2 id="form-title">Formulir minta penawaran</h2>
             <p class="lead">Isi formulir berikut. Formulir ini membuka WhatsApp dengan pesan yang sudah terisi.</p>
-            <ol class="form-steps">
-              <li><span>1</span>Pilih produk dan jumlah</li>
-              <li><span>2</span>Sebutkan kota tujuan</li>
-              <li><span>3</span>Kirim lewat WhatsApp</li>
-            </ol>
+            <div class="form-social" data-placeholder="data-dummy">
+              <h3 class="form-social__title">Ikuti Panatek di media sosial</h3>
+              <ul class="form-social__list">{form_social_items}</ul>
+            </div>
           </div>
           <form class="quote-form" id="quote-form" data-endpoint="" novalidate data-reveal style="--i: 1">
             <div class="field">

@@ -41,11 +41,13 @@
   document.querySelectorAll('[data-reveal]').forEach((el) => { if (!targets.has(el)) gsap.set(el, { opacity: 1 }); });
 
   /* Opacity only, never visibility: text stays findable and focusable while it waits */
+  const wantShown = new WeakMap();
   const show = (els, dir, k) => {
+    els.forEach((el) => wantShown.set(el, true));
     els.forEach((el) => { if (gsap.getProperty(el, 'opacity') < 0.05) gsap.set(el, { y: dir * k.y, scale: k.scale || 1 }); });
     gsap.to(els, { opacity: 1, y: 0, scale: 1, duration: k.dur, ease: EASE_IN, stagger: k.stagger, overwrite: true });
   };
-  const hide = (els, dir, k) => gsap.to(els, { opacity: 0, y: -dir * k.y * 0.6, duration: 0.5, ease: EASE_OUT, stagger: k.stagger * 0.5, overwrite: true });
+  const hide = (els, dir, k) => els.forEach((el) => wantShown.set(el, false)) || gsap.to(els, { opacity: 0, y: -dir * k.y * 0.6, duration: 0.5, ease: EASE_OUT, stagger: k.stagger * 0.5, overwrite: true });
 
   /* Build per kind, top to bottom so refresh order matches the page */
   Object.entries(KINDS).forEach(([kind, k]) => {
@@ -113,6 +115,58 @@
       });
     });
   }
+
+  /* Figures count up from 0 and settle on the real number when they scroll into view, once.
+     Screen readers hear only the final value; the counting text is hidden from them. */
+  const counters = [];
+  document.querySelectorAll('.trust__figure, .dealer__num, .bento__figure, .figures dd').forEach((el) => {
+    const m = /^(\d+)(\+?)$/.exec(el.textContent.trim());
+    if (!m) return;
+    const end = Number(m[1]), suffix = m[2], final = el.textContent.trim();
+    el.innerHTML = `<span aria-hidden="true">0${suffix}</span><span class="visually-hidden">${final}</span>`;
+    const shown = el.firstElementChild, tick = { v: 0 };
+    let started = false;
+    const run = () => {
+      if (started) return;
+      started = true;
+      gsap.to(tick, {
+        v: end, duration: end < 20 ? 1.4 : 2.2, ease: 'power2.out', delay: 0.15,
+        onUpdate: () => { shown.textContent = Math.round(tick.v) + suffix; },
+        onComplete: () => { shown.textContent = final; },
+      });
+    };
+    counters.push({ el, run, isStarted: () => started });
+    ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: run });
+  });
+
+  /* Safety net: whatever the layout does (resizing a device frame, a reload that restores the scroll position,
+     slow phones, images that load late), anything inside the screen is never left hidden. Positions are checked
+     again while scrolling, when scrolling stops, on resize, after load, and after every ScrollTrigger refresh. */
+  const watch = () => {
+    const H = innerHeight;
+    targets.forEach((kind, el) => {
+      if (parseFloat(gsap.getProperty(el, 'opacity')) >= 0.99) return;
+      if (wantShown.get(el) && gsap.isTweening(el)) return;   // a reveal is already running
+      const r = el.getBoundingClientRect();
+      // strictly inside the range where ScrollTrigger itself would show it (top 88% to bottom 8%)
+      if (r.height && r.top < H * 0.86 && r.bottom > H * 0.1) show([el], 1, KINDS[kind]);
+    });
+    counters.forEach((c) => {
+      if (c.isStarted()) return;
+      const r = c.el.getBoundingClientRect();
+      if (r.height && r.top < H * 0.94 && r.bottom > 0) c.run();
+    });
+  };
+  let lastWatch = 0, idle = 0;
+  addEventListener('scroll', () => {
+    const now = performance.now();
+    if (now - lastWatch > 200) { lastWatch = now; watch(); }
+    clearTimeout(idle); idle = setTimeout(() => { watch(); setTimeout(watch, 700); }, 160);
+  }, { passive: true });
+  addEventListener('resize', () => { clearTimeout(idle); idle = setTimeout(watch, 300); });
+  addEventListener('pageshow', () => setTimeout(watch, 100));
+  ScrollTrigger.addEventListener('refresh', watch);
+  [400, 1200, 2500].forEach((t) => setTimeout(watch, t));
 
   /* Layout changes that move later sections: recalculate trigger positions */
   let pending = 0;
