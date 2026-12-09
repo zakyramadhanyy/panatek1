@@ -1,0 +1,51 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.125rem; --text-xl: 1.375rem; --text-2xl: 1.75rem; --text-3xl: 2.25rem;
+  --text-display-s: clamp(2.25rem, 2vw + 1.25rem, 3.25rem); --text-display: clamp(2.5rem, 3.9vw + 1rem, 4.75rem);
+  --text-section: clamp(2rem, 1.6vw + 1.2rem, 2.75rem); --text-title: clamp(1.25rem, 0.5vw + 1rem, 1.5rem); --text-lead: clamp(1.0625rem, 0.25vw + 1rem, 1.1875rem);
+  --text-brand: clamp(1.5rem, 1vw + 1rem, 2rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms; --dur-rise: 640ms; --dur-reveal: 700ms; --dur-zoom: 900ms; --dur-hero: 1400ms; --dur-fade: 1100ms; --dur-drift: 7000ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 80px; --section-gap: 80px; --section-gap-l: 80px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* Palette from the Panatek Graphic Standard Manual (GSM): navy #1b3c73, copper #c27c3f, black #231f20, converted to OKLCH.
+     Lighter and darker steps are digital extensions of those three colours. */
+  --color-paper: oklch(99.4% 0.004 256);
+  --color-paper-2: oklch(97.6% 0.005 264.5);
+  --color-paper-3: oklch(95.3% 0.013 255.5);
+  --color-ink: oklch(24.4% 0.006 0.6); /* GSM black #231f20 */
+  --color-ink-2: oklch(46.6% 0.007 351.1);
+  --color-muted: oklch(60.5% 0.007 28.9);
+  --color-rule: oklch(92.9% 0.011 256.7);
+  --color-brand: oklch(36.4% 0.102 260); /* GSM navy #1b3c73 */
+  --color-brand-2: oklch(41.5% 0.116 260.8);
+  --color-deep: oklch(21.9% 0.059 257.4); --color-deep-0: oklch(17.6% 0.05 257.4);
+  --color-deep-2: oklch(27% 0.06 257.4);
+  --color-blue: oklch(47.6% 0.133 259.3);
+  --color-steel: oklch(54.1% 0.056 253.3);
+  --color-accent: oklch(64.8% 0.116 59.5); /* GSM copper #c27c3f */
+  --color-accent-2: oklch(57.1% 0.112 57.8); /* darker copper for text and icons on light surfaces */
+  --color-accent-3: oklch(71% 0.105 61); /* lighter copper for button hover, keeps dark text readable */
+  --color-accent-soft: oklch(95.4% 0.017 67.6);
+  --color-accent-ink: oklch(21.9% 0.054 259);
+  --color-focus: oklch(47.6% 0.133 259.3);
+  --color-on-dark: oklch(98% 0.006 255);
+  --color-on-dark-2: oklch(82% 0.03 255);
+  --color-rule-dark: oklch(35% 0.055 257);
+
+  /* GSM typeface is Gotham Pro (commercial). Montserrat is the free web stand-in; with a Gotham Pro web licence, self-host it and put "Gotham Pro" first. */
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-body);
+  --display-weight: 600;
+  --tracking-display: -0.02em;
+
+  --radius-card: 16px; --radius-panel: 24px; --radius-media: 12px; --radius-input: 12px; --radius-pill: 999px;
+  --rule-hair: 1px;
+  --shadow-card: 0 1px 2px oklch(22% 0.05 258 / 0.05);
+  --shadow-lift: 0 18px 36px -22px oklch(22% 0.06 258 / 0.35);
+  --shadow-pin: 0 2px 6px oklch(22% 0.06 258 / 0.35);
+  --shadow-float: 0 24px 48px -28px oklch(22% 0.06 258 / 0.45);
+}

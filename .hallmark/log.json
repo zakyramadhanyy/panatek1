@@ -1,0 +1,112 @@
+[
+ {
+  "date": "2026-12-08",
+  "prompt": "Homepage Panatek premium, elegan, informatif per DESIGN.md revisi + referensi",
+  "shape": "sitemap-ordered company profile",
+  "theme": "brand (DESIGN.md revised)",
+  "genre": "editorial",
+  "axes": "light/geometric-sans/warm",
+  "hero": "Poster, inset panel with product card",
+  "nav": "floating pill, links right, contact + action",
+  "footer": "index columns",
+  "imagery": "photographs, Wikimedia Commons 13, natural (CTA mono)",
+  "photos": [
+   "Making_sparks_for_parts",
+   "Mig_Welding_Overhead",
+   "hollywoodHUB_steel_framing",
+   "Inverter_welding_machines_Andshel",
+   "SMAW_welding_machine-2",
+   "Drill_press.webp",
+   "Pegboard_tools",
+   "Steel_frame_structure",
+   "High-Pressure-Cleaning-PPE",
+   "Migpipe",
+   "Welding_Sparks_3843951412",
+   "Baliwagenyo_welder_01",
+   "Drill_bits_2017_G1"
+  ],
+  "entry": "one reveal, fade-up 12px",
+  "fingerprint": {
+   "heading": "split head-left aside-right",
+   "body": "asymmetric spans",
+   "divider": "bleed-colour bands, hairline grid",
+   "button": "navy and orange pills with icon wells",
+   "image": "rounded, cropped to grid",
+   "reveal": "fade-up stagger"
+  },
+  "sections": [
+   "hero poster",
+   "figures panel cut into hero",
+   "editorial split + two photo cards",
+   "hairline wordmark grid 4x2",
+   "product grid 3x2 white cards",
+   "dark panel bento",
+   "well with longitude diagram",
+   "lead card + rows",
+   "accordion rows",
+   "dark panel with form",
+   "footer index columns"
+  ],
+  "signature": "arc-light hero with the four founding figures on a panel cut into its base",
+  "waived": [
+   "11",
+   "49b"
+  ],
+  "job": "buy (by quotation)",
+  "mode": "build"
+ },
+ {
+  "date": "2026-12-08",
+  "prompt": "Homepage PT Panatek Mulya Sejahtera, supplier mesin las, peralatan teknik dan aksesori bangunan, per DESIGN.md dan sitemap.md",
+  "shape": "sitemap-ordered company profile",
+  "theme": "brand (DESIGN.md)",
+  "genre": "editorial",
+  "axes": "light/geometric-sans/warm",
+  "hero": "Poster, inset panel",
+  "nav": "floating pill, edge-aligned",
+  "footer": "index columns",
+  "imagery": "photographs, Wikimedia Commons 11, natural (CTA mono)",
+  "photos": [
+   "Making_sparks_for_parts_(8625884)",
+   "Mig_Welding_Overhead",
+   "Construction_worker_on_steel_framing_of_hollywoodHUB",
+   "Inverter_welding_machines_Andshel",
+   "SMAW_welding_machine-2",
+   "Drill_press.webp",
+   "Various_tools_hanging_on_a_pegboard",
+   "Steel_frame_structure",
+   "High-Pressure-Cleaning-with-PPE-01",
+   "Migpipe",
+   "Welding_Sparks_(3843951412)"
+  ],
+  "entry": "one reveal, fade-up 12px, staggered",
+  "fingerprint": {
+   "heading": "hanging, split head-left aside-right",
+   "body": "asymmetric spans",
+   "divider": "bleed-colour block plus hairlines",
+   "button": "solid accent pill with icon well",
+   "image": "tightly cropped to the grid, rounded",
+   "reveal": "fade-up stagger"
+  },
+  "sections": [
+   "hero poster",
+   "figures panel cut into hero",
+   "split head + two photo cards 7/5",
+   "index rows (brands)",
+   "rail (products)",
+   "dark panel 5/7 with 2x2 rows",
+   "well with longitude diagram",
+   "lead card + rows (articles)",
+   "rows accordion (faq)",
+   "dark panel with form",
+   "footer index columns"
+  ],
+  "signature": "arc-light hero with the four founding figures on a panel cut into its base",
+  "waived": [
+   "11",
+   "49b"
+  ],
+  "job": "buy (by quotation)",
+  "mode": "build"
+ }
+]
